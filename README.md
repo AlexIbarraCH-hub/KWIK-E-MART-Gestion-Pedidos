@@ -15,4 +15,4 @@ Credenciales de Prueba
 - Contraseña = 'donas123'
 ---------------------------------------------------------------------------------
 Instrucciones de Ejecución
-.....Completar
+- Para poder visualizar la pagina acceda al index.html.
