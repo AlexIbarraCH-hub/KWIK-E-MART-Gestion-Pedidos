@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KWIK·E·MART | Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ================= HEAD (Plantilla común) ================= -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand-area">
+        <img src="img/logo-kwik-e-mart.svg" alt="KWIK·E·MART" height="44">
+      </a>
+      <div id="header-actions" class="header-actions hidden">
+        <span id="user-status" class="user-status"></span>
+        <button type="button" id="btn-logout" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-strip" class="nav-strip hidden">
+      <nav id="main-nav" class="nav-bar" aria-label="Menú principal"></nav>
+    </div>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <main class="main-container">
+    <div class="page-header flex-between" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1 id="order-form-title">Nuevo pedido</h1>
+        <p>Completa tus datos y agrega los productos que deseas solicitar.</p>
+      </div>
+      <button type="button" id="btn-cancel-edit" class="btn btn-outline hidden">Cancelar edición (Nuevo)</button>
+    </div>
+
+    <div id="order-alert" class="alert-inline alert-danger hidden" role="alert"></div>
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>Datos del cliente</h3>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="ord-nombre">Nombre Completo <span class="req-star">*</span></label>
+          <input type="text" id="ord-nombre" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="ord-run">RUN <span class="req-star">*</span></label>
+          <input type="text" id="ord-run" class="form-control" placeholder="12.345.678-K">
+        </div>
+        <div class="form-group">
+          <label for="ord-telefono">Teléfono <span class="req-star">*</span></label>
+          <input type="text" id="ord-telefono" class="form-control" placeholder="+56987654321">
+        </div>
+        <div class="form-group">
+          <label for="ord-correo">Correo <span class="req-star">*</span></label>
+          <input type="email" id="ord-correo" class="form-control" placeholder="nombre@dominio.cl">
+        </div>
+        <div class="form-group span-full">
+          <label for="ord-direccion">Dirección <span class="req-star">*</span></label>
+          <input type="text" id="ord-direccion" class="form-control">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>Detalle del pedido</h3>
+        <button type="button" id="btn-add-line" class="btn btn-primary">+ Agregar</button>
+      </div>
+      <div class="order-lines-box">
+        <div class="order-lines-head">
+          <span>Cantidad</span>
+          <span>Producto</span>
+          <span>Valor Unitario</span>
+          <span>Valor Venta</span>
+          <span></span>
+        </div>
+        <div id="order-lines-container"></div>
+      </div>
+      <div class="total-summary">
+        <span>Total</span>
+        <strong id="ord-total">$0</strong>
+      </div>
+    </div>
+
+    <div class="actions-bar">
+      <button type="button" id="btn-clear-order" class="btn btn-outline">Borrar</button>
+      <button type="button" id="btn-submit-order" class="btn btn-secondary">Enviar</button>
+    </div>
+  </main>
+
+  <!-- Modal de confirmación / feedback -->
+  <div id="modal-action" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-action-title" class="modal-title"></h3>
+      <p id="modal-action-body" class="modal-body"></p>
+      <div id="modal-action-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ================= FOOT (Plantilla común) ================= -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Navegación</h4>
+        <ul id="footer-nav" class="footer-links"></ul>
+      </div>
+      <div class="footer-section">
+        <h4>Empresa</h4>
+        <ul class="footer-links">
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Redes sociales</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 KWIK E MART. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

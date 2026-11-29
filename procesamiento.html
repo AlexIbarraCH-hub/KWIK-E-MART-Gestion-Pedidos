@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KWIK·E·MART | Procesamiento de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ================= HEAD (Plantilla común) ================= -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand-area">
+        <img src="img/logo-kwik-e-mart.svg" alt="KWIK·E·MART" height="44">
+      </a>
+      <div id="header-actions" class="header-actions hidden">
+        <span id="user-status" class="user-status"></span>
+        <button type="button" id="btn-logout" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-strip" class="nav-strip hidden">
+      <nav id="main-nav" class="nav-bar" aria-label="Menú principal"></nav>
+    </div>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <main class="main-container">
+    <section id="view-process-step1">
+      <div class="page-header">
+        <h1>Procesamiento de Pedidos</h1>
+        <p>Paso 1 de 2 · Selecciona un pedido ingresado para revisarlo y darle visto bueno.</p>
+      </div>
+
+      <div class="section-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>N° Pedido</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Total</th>
+                <th>V.B.</th>
+                <th>Envío</th>
+              </tr>
+            </thead>
+            <tbody id="tb-process-orders"></tbody>
+          </table>
+        </div>
+        <div class="actions-bar">
+          <button type="button" id="btn-go-step2" class="btn btn-secondary" disabled>Procesar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-process-step2" class="hidden">
+      <div class="page-header">
+        <h1 id="step2-order-title">Pedido N° 1</h1>
+        <p>Paso 2 de 2 · Revisión de detalle (solo lectura) y asignación de destino.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="section-card">
+          <div class="form-grid-2" style="margin-bottom:1.25rem;">
+            <div>
+              <span class="readonly-field-label">Nombre</span>
+              <p id="ro-nombre" class="readonly-field-value"></p>
+            </div>
+            <div>
+              <span class="readonly-field-label">RUN</span>
+              <p id="ro-run" class="readonly-field-value"></p>
+            </div>
+            <div>
+              <span class="readonly-field-label">Teléfono</span>
+              <p id="ro-telefono" class="readonly-field-value"></p>
+            </div>
+            <div>
+              <span class="readonly-field-label">Correo</span>
+              <p id="ro-correo" class="readonly-field-value"></p>
+            </div>
+            <div class="span-full">
+              <span class="readonly-field-label">Dirección</span>
+              <p id="ro-direccion" class="readonly-field-value"></p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cantidad</th>
+                  <th>Producto</th>
+                  <th>Valor Unitario</th>
+                  <th>Valor Venta</th>
+                </tr>
+              </thead>
+              <tbody id="tb-ro-items"></tbody>
+            </table>
+          </div>
+          <div class="total-summary">
+            <span>Total</span>
+            <strong id="ro-total">$0</strong>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="form-group">
+            <label for="sel-vb">V.B. (Visto Bueno)</label>
+            <select id="sel-vb" class="form-control">
+              <option value="">Seleccionar...</option>
+              <option value="Sí">Sí</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sel-envio">Enviar a</label>
+            <select id="sel-envio" class="form-control" disabled>
+              <option value="">Seleccionar...</option>
+            </select>
+            <span id="vb-helper" class="helper-hint">Primero selecciona V.B.</span>
+          </div>
+          <div class="actions-bar">
+            <button type="button" id="btn-back-step1" class="btn btn-outline">Volver</button>
+            <button type="button" id="btn-accept-process" class="btn btn-secondary" disabled>Aceptar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación / feedback -->
+  <div id="modal-action" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-action-title" class="modal-title"></h3>
+      <p id="modal-action-body" class="modal-body"></p>
+      <div id="modal-action-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ================= FOOT (Plantilla común) ================= -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Navegación</h4>
+        <ul id="footer-nav" class="footer-links"></ul>
+      </div>
+      <div class="footer-section">
+        <h4>Empresa</h4>
+        <ul class="footer-links">
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Redes sociales</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 KWIK E MART. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/procesamiento.js"></script>
+</body>
+</html>

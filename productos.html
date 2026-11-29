@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KWIK·E·MART | Productos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ================= HEAD (Plantilla común) ================= -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand-area">
+        <img src="img/logo-kwik-e-mart.svg" alt="KWIK·E·MART" height="44">
+      </a>
+      <div id="header-actions" class="header-actions hidden">
+        <span id="user-status" class="user-status"></span>
+        <button type="button" id="btn-logout" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-strip" class="nav-strip hidden">
+      <nav id="main-nav" class="nav-bar" aria-label="Menú principal"></nav>
+    </div>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <main class="main-container">
+    <section id="view-products-list">
+      <div class="page-header">
+        <h1>Productos</h1>
+        <p>Administra el catálogo de productos disponibles en tienda.</p>
+      </div>
+
+      <div id="products-list-alert" class="alert-inline alert-danger hidden" role="alert"></div>
+
+      <div class="section-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-check"></th>
+                <th>Producto_Número</th>
+                <th>Nombre</th>
+                <th>Cantidad</th>
+                <th>Valor</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tb-products"></tbody>
+          </table>
+        </div>
+        <div class="actions-bar">
+          <button type="button" id="btn-new-product" class="btn btn-primary">Ingresar</button>
+          <button type="button" id="btn-edit-product" class="btn btn-secondary" disabled>Editar</button>
+          <button type="button" id="btn-delete-product" class="btn btn-danger" disabled>Eliminar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-product-form" class="hidden">
+      <div class="page-header">
+        <h1 id="product-form-title">Ingresar producto</h1>
+        <p>Completa los datos del producto.</p>
+      </div>
+
+      <div id="product-form-alert" class="alert-inline alert-danger hidden" role="alert"></div>
+
+      <div class="section-card narrow-card">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-id">Producto_Número</label>
+            <input type="text" id="prod-id" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label for="prod-nombre">Nombre <span class="req-star">*</span></label>
+            <input type="text" id="prod-nombre" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="prod-cantidad">Cantidad <span class="req-star">*</span></label>
+            <input type="number" id="prod-cantidad" class="form-control" min="0">
+          </div>
+          <div class="form-group">
+            <label for="prod-valor">Valor (CLP) <span class="req-star">*</span></label>
+            <input type="number" id="prod-valor" class="form-control" min="1">
+          </div>
+          <div class="form-group">
+            <label for="prod-estado">Estado</label>
+            <select id="prod-estado" class="form-control">
+              <option value="Habilitado">Habilitado</option>
+              <option value="Deshabilitado">Deshabilitado</option>
+            </select>
+          </div>
+        </div>
+        <div id="stock-zero-note" class="helper-note hidden">
+          Con cantidad 0, el estado cambia automáticamente a Deshabilitado.
+        </div>
+        <div class="actions-bar">
+          <button type="button" id="btn-back-products" class="btn btn-outline">Volver</button>
+          <button type="button" id="btn-clear-product" class="btn btn-outline">Borrar</button>
+          <button type="button" id="btn-save-product" class="btn btn-secondary">Guardar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación / feedback -->
+  <div id="modal-action" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-action-title" class="modal-title"></h3>
+      <p id="modal-action-body" class="modal-body"></p>
+      <div id="modal-action-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ================= FOOT (Plantilla común) ================= -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Navegación</h4>
+        <ul id="footer-nav" class="footer-links"></ul>
+      </div>
+      <div class="footer-section">
+        <h4>Empresa</h4>
+        <ul class="footer-links">
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Redes sociales</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 KWIK E MART. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>
