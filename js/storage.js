@@ -82,3 +82,62 @@ function clearSession() {
 }
 
 initStorage();
+
+/* =========================================================
+   HITOS 3 Y 4: HELPERS DE PRODUCTOS, PEDIDOS Y MODALES
+   ========================================================= */
+function getProducts() {
+  initStorage();
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+}
+
+function saveProducts(products) {
+  localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+}
+
+function getOrders() {
+  initStorage();
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+}
+
+function saveOrders(orders) {
+  localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+}
+
+function formatCLP(monto) {
+  return '$' + Math.round(monto || 0).toLocaleString('es-CL');
+}
+
+function calcOrderTotal(items) {
+  let total = 0;
+  for (let i = 0; i < items.length; i++) {
+    total += items[i].cantidad * items[i].valorUnitario;
+  }
+  return total;
+}
+
+function openActionModal(title, message, isDanger, buttons) {
+  const modal = document.getElementById('modal-action');
+  if (!modal) return;
+  const titleEl = document.getElementById('modal-action-title');
+  titleEl.textContent = title;
+  titleEl.style.color = isDanger ? 'var(--color-danger)' : 'var(--color-primary)';
+  document.getElementById('modal-action-body').textContent = message;
+
+  const footer = document.getElementById('modal-action-footer');
+  footer.innerHTML = '';
+  for (let i = 0; i < buttons.length; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = buttons[i].text;
+    btn.className = 'btn ' + buttons[i].cls;
+    btn.onclick = buttons[i].onClick;
+    footer.appendChild(btn);
+  }
+  modal.classList.add('open');
+}
+
+function closeActionModal() {
+  const modal = document.getElementById('modal-action');
+  if (modal) modal.classList.remove('open');
+}
