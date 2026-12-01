@@ -38,6 +38,7 @@ function renderOrdersTable() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+  localStorage.removeItem(STORAGE_KEYS.EDIT_ORDER_ID);
   renderOrdersTable();
 
   document.getElementById('btn-edit-order').addEventListener('click', function() {
