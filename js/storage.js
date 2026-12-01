@@ -121,7 +121,8 @@ function openActionModal(title, message, isDanger, buttons) {
   if (!modal) return;
   const titleEl = document.getElementById('modal-action-title');
   titleEl.textContent = title;
-  titleEl.style.color = isDanger ? 'var(--color-danger)' : 'var(--color-primary)';
+  titleEl.classList.toggle('text-danger', Boolean(isDanger));
+  titleEl.classList.toggle('text-primary', !isDanger);
   document.getElementById('modal-action-body').textContent = message;
 
   const footer = document.getElementById('modal-action-footer');
@@ -131,7 +132,7 @@ function openActionModal(title, message, isDanger, buttons) {
     btn.type = 'button';
     btn.textContent = buttons[i].text;
     btn.className = 'btn ' + buttons[i].cls;
-    btn.onclick = buttons[i].onClick;
+    btn.addEventListener('click', buttons[i].onClick);
     footer.appendChild(btn);
   }
   modal.classList.add('open');
