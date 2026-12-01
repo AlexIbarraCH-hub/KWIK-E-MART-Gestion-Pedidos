@@ -695,3 +695,92 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   HITOS 5: Diseño Responsivo en todas las vistas y dispositivos
+   ========================================================= */
+
+/* ================= UTILIDADES ================= */   
+.text-danger {
+  color: var(--color-danger);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+/* ================= SCROLL HORIZONTALES TABLETS Y MOVILES ================= */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+  .nav-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-link {
+    text-align: center;
+  }
+  .quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .modal-box {
+    width: 92%;
+    max-width: none;
+    margin: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container {
+    padding: 1rem 0.075rem;
+  }
+  .modal-footer {
+    flex-direction: column;
+  }
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+
+/* ========== REMPLAZO DE ESTILO EN PEDIDOS.HTML Y PROCESAMIENTO.HTML ========== */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.mb-detail {
+  margin-bottom: 1.25rem;
+}
+/* ========== AJUSTE DE LINEA DE PEDIDO EN PANTALLAS PEQUEÑAS ========== */
+.order-line-box {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .form-grid-2,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
