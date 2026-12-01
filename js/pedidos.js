@@ -247,7 +247,9 @@ document.addEventListener('DOMContentLoaded', function() {
           valorUnitario: it.valorUnitario
         });
       }
-      orderLines.push({ cantidad: 1, texto: '', productoId: null, valorUnitario: 0 });
+      if (orderLines.length === 0) {
+        orderLines.push({ cantidad: 1, texto: '', productoId: null, valorUnitario: 0 });
+      }
       renderOrderLines();
     } else {
       resetOrderForm();
