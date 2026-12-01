@@ -73,10 +73,10 @@ function renderNavigation(session) {
   }
 
   if (btnLogout) {
-    btnLogout.onclick = () => {
+    btnLogout.addEventListener('click', () => {
       clearSession();
       window.location.href = 'index.html';
-    };
+    });
   }
 
   const menuItems = ROLE_MENUS[session.role] || [];
@@ -197,4 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const session = enforceRouteGuard();
   renderNavigation(session);
   initHomePage(session);
+
+  const btnCloseModals = document.getElementById('btn-close-lock');
+  if (btnCloseModals) {
+    btnCloseLock.addEventListener('click', () => { closeModal('modal-lock'); });
+  } 
 });
