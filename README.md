@@ -27,6 +27,14 @@ Arquitectura por Hitos
    - pedidos-ingresados.html + js/pedidos-ingresados.js (listado, selección, edición y eliminación)
    - productos.html + js/productos.js (CRUD de productos y regla automática de stock 0)
    - procesamiento.html + js/procesamiento.js (procesamiento en 2 pasos, V.B., destino de envío y descuento de stock)
+3. Hitos 5 (Refactorización de código - Diseño responsivo - Pruebas de verificación )
+   - index.html (eliminar JavaScript inline del HTML.)
+   - pedidos.html (eliminar CSS inline del HTML.)
+   - procesamiento.html (eliminar CSS inline del HTML.)
+   - css/styles.css (respaldar clases utilitarias - diseño responsivo para teléfonos y tablets.)
+   - js/auth.js (centralizar eventos mediante addEventListener.)
+   - js/storage.js (evitar estilos y eventos inline desde JS.)
+   - js/pedidos.js + js/pedidos-ingresados.js ( Arreglo de bugs "homero" fila extra.)
 ---------------------------------------------------------------------------------
 Instrucciones de Ejecución
 1. Abrir index.html en un navegador web moderno (o mediante Live Server).
