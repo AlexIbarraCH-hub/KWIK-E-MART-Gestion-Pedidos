@@ -10,6 +10,7 @@ Credenciales de Prueba
 ° Perfil de Administrador: 
 - Usuario = 'apu'
 - Contraseña = 'admin123'
+  
 ° Perfil de Usuario:
 - Usuario = 'homero'
 - Contraseña = 'donas123'
