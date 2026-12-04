@@ -198,8 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNavigation(session);
   initHomePage(session);
 
-  const btnCloseModals = document.getElementById('btn-close-lock');
-  if (btnCloseModals) {
+  const btnCloseLock = document.getElementById('btn-close-lock');
+  if (btnCloseLock) {
     btnCloseLock.addEventListener('click', () => { closeModal('modal-lock'); });
   } 
 });
