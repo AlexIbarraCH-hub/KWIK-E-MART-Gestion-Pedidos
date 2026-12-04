@@ -118,9 +118,11 @@ function confirmProcessOrder() {
   const envio = document.getElementById('sel-envio').value;
   const orders = getOrders();
   let processedOrder = null;
+  let previousVb = '—';
 
   for (let i = 0; i < orders.length; i++) {
     if (orders[i].id === selectedProcessOrderId) {
+      previousVb = orders[i].vb || '—';
       orders[i].vb = vb;
       orders[i].envio = envio;
       processedOrder = orders[i];
@@ -129,21 +131,46 @@ function confirmProcessOrder() {
   }
   saveOrders(orders);
 
-  if (vb === 'Sí' && processedOrder) {
+  if (processedOrder) {
     const products = getProducts();
-    for (let i = 0; i < processedOrder.items.length; i++) {
-      for (let j = 0; j < products.length; j++) {
-        if (products[j].id === processedOrder.items[i].productoId) {
-          products[j].cantidad = Math.max(0, products[j].cantidad - processedOrder.items[i].cantidad);
-          products[j].usado = true;
-          if (products[j].cantidad === 0) {
-            products[j].estado = 'Deshabilitado';
+    let inventoryChanged = false;
+
+    // Caso 1: Se aprueba ('Sí') y antes NO estaba aprobado -> descontar inventario
+    if (previousVb !== 'Sí' && vb === 'Sí') {
+      for (let i = 0; i < processedOrder.items.length; i++) {
+        for (let j = 0; j < products.length; j++) {
+          if (products[j].id === processedOrder.items[i].productoId) {
+            products[j].cantidad = Math.max(0, products[j].cantidad - processedOrder.items[i].cantidad);
+            products[j].usado = true;
+            if (products[j].cantidad === 0) {
+              products[j].estado = 'Deshabilitado';
+            }
+            inventoryChanged = true;
+            break;
           }
-          break;
         }
       }
     }
-    saveProducts(products);
+
+    // Caso 2: Estaba aprobado ('Sí') y ahora se rechaza ('No') -> devolver inventario
+    if (previousVb === 'Sí' && vb === 'No') {
+      for (let i = 0; i < processedOrder.items.length; i++) {
+        for (let j = 0; j < products.length; j++) {
+          if (products[j].id === processedOrder.items[i].productoId) {
+            products[j].cantidad += processedOrder.items[i].cantidad;
+            if (products[j].cantidad > 0 && products[j].estado === 'Deshabilitado') {
+              products[j].estado = 'Habilitado';
+            }
+            inventoryChanged = true;
+            break;
+          }
+        }
+      }
+    }
+
+    if (inventoryChanged) {
+      saveProducts(products);
+    }
   }
 
   localStorage.removeItem(STORAGE_KEYS.PROCESS_ORDER_ID);
