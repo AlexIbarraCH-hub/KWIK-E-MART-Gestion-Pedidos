@@ -144,7 +144,10 @@ function submitOrder() {
   }
 
   const products = getProducts();
+  const orders = getOrders();
   const validItems = [];
+  const requestedTotals = {}; // Acumulador por productoId en el pedido actual
+
   for (let i = 0; i < orderLines.length; i++) {
     const line = orderLines[i];
     if (line.productoId) {
@@ -158,9 +161,31 @@ function submitOrder() {
       if (!prod || prod.estado !== 'Habilitado') {
         return showOrderError('El producto "' + line.texto + '" no está disponible.');
       }
-      if (line.cantidad > prod.cantidad) {
-        return showOrderError('Stock insuficiente para ' + prod.nombre + ' (disponible: ' + prod.cantidad + ').');
+
+      
+      let reservedInOtherOrders = 0;
+      for (let o = 0; o < orders.length; o++) {
+        if (orders[o].id !== editingOrderId && orders[o].vb === '—') {
+          for (let itemIdx = 0; itemIdx < orders[o].items.length; itemIdx++) {
+            if (orders[o].items[itemIdx].productoId === prod.id) {
+              reservedInOtherOrders += orders[o].items[itemIdx].cantidad;
+            }
+          }
+        }
       }
+
+      
+      requestedTotals[prod.id] = (requestedTotals[prod.id] || 0) + line.cantidad;
+      const availableStock = prod.cantidad - reservedInOtherOrders;
+
+      if (requestedTotals[prod.id] > availableStock) {
+        return showOrderError(
+          'Stock insuficiente para ' + prod.nombre +
+          ' (disponible real: ' + Math.max(0, availableStock) +
+          ', solicitado en total: ' + requestedTotals[prod.id] + ').'
+        );
+      }
+
       validItems.push({
         productoId: prod.id,
         nombre: prod.nombre,
@@ -175,7 +200,6 @@ function submitOrder() {
   }
 
   document.getElementById('order-alert').classList.add('hidden');
-  const orders = getOrders();
 
   if (editingOrderId !== null) {
     for (let k = 0; k < orders.length; k++) {
