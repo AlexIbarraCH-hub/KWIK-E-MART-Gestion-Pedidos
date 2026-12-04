@@ -7,6 +7,7 @@ Alvaro Díaz.
 Mauricio Rojas.
 ---------------------------------------------------------------------------------
 Credenciales de Prueba
+
 ° Perfil de Administrador: 
 - Usuario = 'apu'
 - Contraseña = 'admin123'
