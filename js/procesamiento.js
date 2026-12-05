@@ -1,6 +1,6 @@
-/* =========================================================
+/* ========================================================
    HITO 4: PROCESAMIENTO DE PEDIDOS EN 2 PASOS (procesamiento.html)
-   ========================================================= */
+   ======================================================== */
 let selectedProcessOrderId = null;
 
 function toggleSelectProcessOrder(id) {
