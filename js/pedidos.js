@@ -255,7 +255,14 @@ document.addEventListener('DOMContentLoaded', function() {
         break;
       }
     }
-    if (found) {
+    if (found && isOrderProcessed(found)) {
+      // Guarda de seguridad: un pedido procesado no se puede cargar para edición
+      localStorage.removeItem(STORAGE_KEYS.EDIT_ORDER_ID);
+      resetOrderForm();
+      openActionModal('Acción no permitida', 'Este pedido ya fue procesado por el administrador y no puede editarse.', false, [
+        { text: 'Entendido', cls: 'btn-secondary', onClick: closeActionModal }
+      ]);
+    } else if (found) {
       editingOrderId = found.id;
       document.getElementById('order-form-title').textContent = 'Editar pedido N° ' + found.id;
       document.getElementById('btn-cancel-edit').classList.remove('hidden');
