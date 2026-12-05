@@ -145,8 +145,8 @@ function confirmProcessOrder() {
       }
     }
 
-    // Caso 2: Estaba aprobado ('Sí') y ahora se rechaza ('No') -> devolver inventario
-    if (previousVb === 'Sí' && vb === 'No') {
+    // Caso 2: Estaba aprobado ('Sí') y ahora queda en 'No' o 'Pendiente' -> devolver inventario
+    if (previousVb === 'Sí' && vb !== 'Sí') {
       for (let i = 0; i < processedOrder.items.length; i++) {
         for (let j = 0; j < products.length; j++) {
           if (products[j].id === processedOrder.items[i].productoId) {
