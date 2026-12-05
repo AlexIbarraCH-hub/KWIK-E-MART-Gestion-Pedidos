@@ -165,7 +165,7 @@ function submitOrder() {
       
       let reservedInOtherOrders = 0;
       for (let o = 0; o < orders.length; o++) {
-        if (orders[o].id !== editingOrderId && orders[o].vb === '—') {
+         if (orders[o].id !== editingOrderId && (orders[o].vb === '—' || orders[o].vb === 'Pendiente')) {
           for (let itemIdx = 0; itemIdx < orders[o].items.length; itemIdx++) {
             if (orders[o].items[itemIdx].productoId === prod.id) {
               reservedInOtherOrders += orders[o].items[itemIdx].cantidad;
@@ -204,6 +204,9 @@ function submitOrder() {
   if (editingOrderId !== null) {
     for (let k = 0; k < orders.length; k++) {
       if (orders[k].id === editingOrderId) {
+        if (isOrderProcessed(orders[k])) {
+          return showOrderError('Este pedido ya fue procesado por el administrador y no puede modificarse.');
+        }
         orders[k].nombre = nombre;
         orders[k].run = run;
         orders[k].telefono = telefono;
