@@ -93,16 +93,9 @@ function handleVbChange() {
   } else {
     helper.classList.add('hidden');
     selEnvio.disabled = false;
-    if (vb === 'Sí') {
-      selEnvio.innerHTML = '<option value="">Seleccionar...</option>' +
-        '<option value="Bodega">Bodega</option>' +
-        '<option value="Despacho">Despacho</option>' +
-        '<option value="Retiro en tienda">Retiro en tienda</option>';
-    } else {
-      selEnvio.innerHTML = '<option value="">Seleccionar...</option>' +
-        '<option value="Cliente (Rechazado)">Cliente (Rechazado)</option>' +
-        '<option value="Revisión">Revisión</option>';
-    }
+    selEnvio.innerHTML = '<option value="">Seleccionar...</option>' +
+      '<option value="Producción">Producción</option>' +
+      '<option value="Bodega">Bodega</option>';
   }
   validateProcessAccept();
 }
