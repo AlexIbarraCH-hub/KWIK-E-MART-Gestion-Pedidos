@@ -49,6 +49,29 @@ function checkZeroStockRule() {
   }
 }
 
+// RIU 6: un producto usado en pedidos no se puede deshabilitar ni cambiar su valor,
+// y el valor tampoco se modifica si el producto está deshabilitado.
+function applyUsageRules(product) {
+  const optOff = document.querySelector('#prod-estado option[value="Deshabilitado"]');
+  const valorInput = document.getElementById('prod-valor');
+  const alertEl = document.getElementById('product-form-alert');
+  optOff.disabled = false;
+  valorInput.readOnly = false;
+  if (!product) return;
+
+  const inUse = isProductInUse(product.id);
+  if (inUse && product.estado === 'Habilitado') {
+    optOff.disabled = true;
+  }
+  if (inUse || product.estado === 'Deshabilitado') {
+    valorInput.readOnly = true;
+  }
+  if (inUse) {
+    alertEl.textContent = 'Este producto está en uso en pedidos: no puede deshabilitarse y su valor no puede modificarse.';
+    alertEl.classList.remove('hidden');
+  }
+}
+
 function openProductForm(mode) {
   productFormMode = mode;
   document.getElementById('product-form-alert').classList.add('hidden');
@@ -65,6 +88,7 @@ function openProductForm(mode) {
     document.getElementById('product-form-title').textContent = 'Ingresar producto';
     document.getElementById('prod-id').value = String(nextNum);
     clearProductFields();
+    applyUsageRules(null);
   } else {
     let found = null;
     for (let i = 0; i < products.length; i++) {
@@ -80,6 +104,7 @@ function openProductForm(mode) {
     document.getElementById('prod-cantidad').value = found.cantidad;
     document.getElementById('prod-valor').value = found.valor;
     document.getElementById('prod-estado').value = found.estado;
+    applyUsageRules(found);
     checkZeroStockRule();
   }
 
@@ -113,6 +138,24 @@ function saveProductForm() {
 
   const products = getProducts();
   if (productFormMode === 'edit') {
+    let previous = null;
+    for (let k = 0; k < products.length; k++) {
+      if (products[k].id === id) { previous = products[k]; break; }
+    }
+    if (previous) {
+      const inUse = isProductInUse(id);
+      // Cantidad 0 deshabilita automáticamente (RIU 6); cualquier otra deshabilitación se bloquea si está en uso
+      if (cantidad > 0 && estado === 'Deshabilitado' && previous.estado === 'Habilitado' && inUse) {
+        alertEl.textContent = 'No se puede deshabilitar el producto N° ' + id + ' porque está siendo usado en pedidos.';
+        alertEl.classList.remove('hidden');
+        return;
+      }
+      if (valor !== previous.valor && (inUse || previous.estado === 'Deshabilitado')) {
+        alertEl.textContent = 'No se puede modificar el valor del producto N° ' + id + ': está deshabilitado o fue usado en pedidos.';
+        alertEl.classList.remove('hidden');
+        return;
+      }
+    }
     for (let i = 0; i < products.length; i++) {
       if (products[i].id === id) {
         products[i].nombre = nombre;
