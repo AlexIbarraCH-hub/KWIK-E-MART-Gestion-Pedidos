@@ -43,14 +43,14 @@ function renderOrdersTable() {
   }
   tbody.innerHTML = html;
 
-  const isApproved = selectedOrder !== null && selectedOrder.vb === 'Sí';
-  const disableActions = selectedOrder === null || isApproved;
+  const isProcessed = selectedOrder !== null && isOrderProcessed(selectedOrder);
+  const disableActions = selectedOrder === null || isProcessed;
 
   btnDelete.disabled = disableActions;
   btnEdit.disabled = disableActions;
 
-  if (isApproved) {
-    const lockMsg = 'No se puede modificar ni eliminar un pedido que ya tiene V°B° del administrador.';
+  if (isProcessed) {
+    const lockMsg = 'No se puede modificar ni eliminar un pedido que ya fue procesado por el administrador.';
     btnDelete.title = lockMsg;
     btnEdit.title = lockMsg;
   } else {
@@ -67,9 +67,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (selectedOrderId === null) return;
     const orders = getOrders();
     const target = orders.find(function(o) { return o.id === selectedOrderId; });
-    if (!target || target.vb === 'Sí') {
-      return openActionModal('Acción no permitida', 'Este pedido ya fue aprobado por el administrador y no puede editarse.', false, [
-        { text: 'Entendido', cls: 'btn-secondary', onClick: closeActionModal }
+       if (!target || isOrderProcessed(target)) {
+      return openActionModal('Acción no permitida', 'Este pedido ya fue procesado por el administrador y no puede editarse.', false, [        { text: 'Entendido', cls: 'btn-secondary', onClick: closeActionModal }
       ]);
     }
     localStorage.setItem(STORAGE_KEYS.EDIT_ORDER_ID, String(selectedOrderId));
@@ -81,9 +80,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const idToDelete = selectedOrderId;
     const orders = getOrders();
     const target = orders.find(function(o) { return o.id === idToDelete; });
-    if (!target || target.vb === 'Sí') {
-      return openActionModal('Acción no permitida', 'Este pedido ya fue aprobado por el administrador y no puede eliminarse.', false, [
-        { text: 'Entendido', cls: 'btn-secondary', onClick: closeActionModal }
+    if (!target || isOrderProcessed(target)) {
+      return openActionModal('Acción no permitida', 'Este pedido ya fue procesado por el administrador y no puede eliminarse.', false, [        { text: 'Entendido', cls: 'btn-secondary', onClick: closeActionModal }
       ]);
     }
     openActionModal('¿Eliminar pedido?', 'El pedido N° ' + idToDelete + ' se eliminará de forma permanente.', true, [
