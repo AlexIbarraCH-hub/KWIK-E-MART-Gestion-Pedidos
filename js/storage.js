@@ -104,6 +104,21 @@ function saveOrders(orders) {
   localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
 }
 
+function isOrderProcessed(order) {
+  return Boolean(order && order.vb && order.vb !== '—');
+}
+
+function isProductInUse(productId) {
+  const orders = getOrders();
+  for (let i = 0; i < orders.length; i++) {
+    for (let j = 0; j < orders[i].items.length; j++) {
+      if (orders[i].items[j].productoId === productId) return true;
+    }
+  }
+  return false;
+}
+
+
 function formatCLP(monto) {
   return '$' + Math.round(monto || 0).toLocaleString('es-CL');
 }
